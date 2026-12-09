@@ -5,13 +5,17 @@ const fastify = Fastify({
 })
 
 
-fastify.get('/', function (request, reply) {
-  reply.send({ hello: 'world' })
+fastify.get('/', async (request, reply) => {
+  return { hello: 'world' }
 })
 
-fastify.listen({ port: 3030 }, function (err, address) {
-  if (err) {
+
+const start = async () => {
+  try {
+    await fastify.listen({ port: 3030 })
+  } catch (err) {
     fastify.log.error(err)
     process.exit(1)
   }
-})
+}
+start()
