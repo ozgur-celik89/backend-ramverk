@@ -1,7 +1,7 @@
 {
   "name": "fullstackramverk2.2",
   "version": "1.0.0",
-  "description": "��#\u0000 \u0000b\u0000a\u0000c\u0000k\u0000e\u0000n\u0000d\u0000-\u0000r\u0000a\u0000m\u0000v\u0000e\u0000r\u0000k\u0000\r\u0000 \u0000",
+  "description": "Projekt",
   "homepage": "https://github.com/ozgur-celik89/backend-ramverk#readme",
   "bugs": {
     "url": "https://github.com/ozgur-celik89/backend-ramverk/issues"
@@ -12,9 +12,13 @@
   },
   "license": "ISC",
   "author": "",
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "server": "node src/server.js"
+  },
+  "dependencies": {
+    "fastify": "^5.12.8"
   }
 }
