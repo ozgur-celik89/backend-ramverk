@@ -1,17 +1,14 @@
 import 'dotenv/config'
 import Fastify from 'fastify'
 import mongoose from 'mongoose'
+import playerRoutes from './routes/playerRoutes.js'
 
 
 const fastify = Fastify({
   logger: true
 })
 
-
-fastify.get('/', async (request, reply) => {
-  return { hello: 'world' }
-})
-
+fastify.register(playerRoutes)
 
 const start = async () => {
   try {
@@ -24,3 +21,4 @@ const start = async () => {
   }
 }
 start()
+
