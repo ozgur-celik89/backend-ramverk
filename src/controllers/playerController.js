@@ -11,3 +11,20 @@ export async function createPlayer(request, reply) {
   return player
 
 }
+
+// hämta fotbollsspelare genom id
+export async function getPlayerById(request, reply) {
+  const id = request.params.id
+  const player = await Player.findById(id)
+
+  // Om inte spelare finns vid id
+  if (!player) {
+    reply.code(404)
+    return { message: 'Fotbollsspelaren hittades inte' }
+  }
+
+  return player
+}
+
+
+
