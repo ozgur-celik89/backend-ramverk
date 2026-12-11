@@ -26,5 +26,42 @@ export async function getPlayerById(request, reply) {
   return player
 }
 
+// radera fotbollsspelare genom id
+export async function deletePlayerById(request, reply) {
+  const id = request.params.id
+  const player = await Player.findByIdAndDelete(id)
+
+  // Om inte spelare finns vid id
+  if (!player) {
+    reply.code(404)
+    return { message: 'Fotbollsspelaren hittades inte' }
+  }
+
+  return { message: 'Fotbollsspelare raderat' }
+}
+
+// Uppdatera fotbollsspelare genom id
+export async function updatePlayerById(request, reply) {
+  const id = request.params.id
+  
+  const player = await Player.findByIdAndUpdate(id, request.body, {
+    returnDocument: 'after',
+    runValidators: true
+  })
+
+  // Om inte spelare finns vid id
+  if (!player) {
+    reply.code(404)
+    return { message: 'Fotbollsspelaren hittades inte' }
+  }
+
+  return player
+
+}
+
+
+
+
+
 
 
