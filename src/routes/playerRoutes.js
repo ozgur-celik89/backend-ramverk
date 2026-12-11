@@ -1,20 +1,12 @@
-import Player from '../models/Player.js'
+import { getPlayers, createPlayer } from '../controllers/playerController.js'
 
 // Plugin funktion
 async function playerRoutes(fastify, options) {
 
   //Hämta alla spelare
-  fastify.get('/players', async (request, reply) => {
-    const players = await Player.find()
-    return players
-  })
+  fastify.get('/players', getPlayers)
 
   // Lägg till spelare
-  fastify.post('/players', async (request, reply) => {
-    const player = await Player.create(request.body)
-    reply.code(201)
-    return player
-  })
+  fastify.post('/players', createPlayer)
 }
-
 export default playerRoutes
