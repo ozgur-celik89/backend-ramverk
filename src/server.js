@@ -8,6 +8,24 @@ const fastify = Fastify({
   logger: true
 })
 
+// Felhantering och valideringsfel
+fastify.setErrorHandler((error, request, reply) => {
+
+  if (error.name === 'ValidationError') {
+    const errors = []
+    for (const field in error.errors) {
+      errors.push(error.errors[field].message)
+    }
+    return reply.code(400).send({ message: 'Felaktig data', errors })
+  }
+
+  if (error.name === 'CastError') {
+    return reply.code(400).send({ message: 'Ogiltigt värde för ' + error.path })
+  }
+
+  reply.code(error.statusCode || 500).send({ message: error.message })
+})
+
 fastify.register(playerRoutes)
 
 const start = async () => {
