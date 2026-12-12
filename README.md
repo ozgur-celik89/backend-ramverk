@@ -12,3 +12,5 @@ Jag har 5 olika endpoints och dessa är
 - PUT /players/:id uppdaterar en spelare
 - DELETE /players/:id raderar en spelare
 
+Länk: https://backend-ramverk.vercel.app/players
+Github Clone: https://github.com/ozgur-celik89/backend-ramverk.git 
