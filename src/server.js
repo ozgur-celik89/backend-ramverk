@@ -2,6 +2,7 @@ import 'dotenv/config'
 import Fastify from 'fastify'
 import mongoose from 'mongoose'
 import playerRoutes from './routes/playerRoutes.js'
+import cors from '@fastify/cors'
 
 
 const fastify = Fastify({
@@ -26,6 +27,7 @@ fastify.setErrorHandler((error, request, reply) => {
   reply.code(error.statusCode || 500).send({ message: error.message })
 })
 
+fastify.register(cors)  
 fastify.register(playerRoutes)
 
 const start = async () => {
